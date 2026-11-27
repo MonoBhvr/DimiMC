@@ -104,16 +104,23 @@ public class Player_Controller : MonoBehaviour
             GameObject block = hit1.collider?.gameObject;
             if(block == null)
                 return;
-            Vector3 posAdd = hit1.normal.normalized/2;
-            Vector3 pos = hit1.collider.gameObject.transform.position + posAdd;
+            Vector3 posAdd = hit1.normal.normalized;
+            print("posAdd: " + posAdd + "\n");
+            posAdd.x = Mathf.RoundToInt(posAdd.x);
+            posAdd.y = Mathf.RoundToInt(posAdd.y);
+            posAdd.z = Mathf.RoundToInt(posAdd.z);
+            Vector3 pos = hit1.collider.gameObject.transform.position;
             //make pos int
-            pos.x = Mathf.Floor(pos.x);
-            pos.y = Mathf.Floor(pos.y);
-            pos.z = Mathf.Floor(pos.z);
-            if(able_to_set_block(pos + posAdd))
+            pos.x = Mathf.RoundToInt(pos.x);
+            pos.y = Mathf.RoundToInt(pos.y);
+            pos.z = Mathf.RoundToInt(pos.z);
+            
+            pos += posAdd;
+            
+            if(able_to_set_block(pos))
             {
-                wm.SpawnBlock(pos + posAdd, block, inv.selectedIndex);
-                nm.messageQueue.Enqueue("block," + (pos + posAdd).x + "," + (pos + posAdd).y + "," + (pos + posAdd).z + "," + inv.selectedIndex);
+                wm.SpawnBlock(pos, block, inv.selectedIndex);
+                nm.messageQueue.Enqueue("block," + (pos).x + "," + (pos).y + "," + (pos).z + "," + inv.selectedIndex);
             }
         }
         if (Input.GetMouseButtonDown(0))
